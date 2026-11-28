@@ -1,0 +1,61 @@
+#sdrp {
+  position: relative;
+  margin: 12px 0 4px;
+  padding: 12px 14px 6px;
+  border: 1px solid #2a3f5a;
+  border-radius: 4px;
+  background: #16202d;
+  color: #c6d4df;
+  font-size: 13px;
+}
+
+#sdrp .sdrp-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+#sdrp strong { color: #fff; font-weight: 600; }
+
+#sdrp select {
+  background: #0e141b;
+  color: #c6d4df;
+  border: 1px solid #2a3f5a;
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+
+#sdrp .sdrp-status { color: #8f98a0; }
+
+#sdrp .sdrp-sum {
+  color: #a4b6c6;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+#sdrp .sdrp-chart { display: block; width: 100%; }
+#sdrp .sdrp-grid { stroke: #2a3f5a; stroke-width: 1; }
+#sdrp .sdrp-axis { fill: #8f98a0; font-size: 11px; }
+#sdrp .sdrp-line { fill: none; stroke: #66c0f4; stroke-width: 1.6; }
+#sdrp .sdrp-dot { fill: #66c0f4; stroke: #16202d; stroke-width: 2; }
+#sdrp .sdrp-min { fill: #c6d4df; font-size: 11px; }
+#sdrp .sdrp-guide { stroke: #66c0f4; stroke-width: 1; stroke-dasharray: 3 3; opacity: .6; }
+#sdrp .sdrp-hdot { fill: #fff; stroke: #66c0f4; stroke-width: 2; }
+#sdrp .sdrp-tip {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 6px 8px;
+  border: 1px solid #2a3f5a;
+  border-radius: 3px;
+  background: #0e141b;
+  color: #c6d4df;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+#sdrp .sdrp-tip div:last-child { color: #fff; font-weight: 600; }
