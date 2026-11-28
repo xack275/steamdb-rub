@@ -64,7 +64,25 @@
       '  ·  минимум: ' + S.fmtRub(min.rub) + ' — ' + S.fmtDate(min.t) +
       ' (' + min.p + ' ' + currency + ')' +
       '  ·  в конце периода: ' + S.fmtRub(end.rub) +
-      (truncated ? '  ·  SteamDB отдаёт максимум ~2 года истории' : '');
+      (truncated ? '  ·  войдите в SteamDB, чтобы видеть всю историю' : '');
+  }
+
+  async function fetchHistory(cc) {
+    var endpoints = ['GetPriceHistoryLoggedIn', 'GetPriceHistory'];
+    for (var i = 0; i < endpoints.length; i++) {
+      var res = await fetch('/api/' + endpoints[i] + '/?appid=' + appid + '&cc=' + encodeURIComponent(cc), {
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin'
+      });
+      if (!res.ok) continue;
+      var json;
+      try { json = await res.json(); } catch (e) { continue; }
+      var history = (json.data && json.data.history) || [];
+      if (history.length) {
+        return { history: history, truncated: res.headers.get('X-SteamDB-History-More') === 'yes' };
+      }
+    }
+    return { history: [], truncated: false };
   }
 
   async function load(cc) {
@@ -74,14 +92,9 @@
     sumEl.textContent = '';
     setStatus('Загрузка…');
     try {
-      var res = await fetch('/api/GetPriceHistory/?appid=' + appid + '&cc=' + encodeURIComponent(cc), {
-        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-        credentials: 'same-origin'
-      });
-      if (!res.ok) throw new Error('SteamDB: HTTP ' + res.status);
-      var isTruncated = res.headers.get('X-SteamDB-History-More') === 'yes';
-      var json = await res.json();
-      var history = (json.data && json.data.history) || [];
+      var found = await fetchHistory(cc);
+      var history = found.history;
+      var isTruncated = found.truncated;
       if (my !== requestId) return;
       if (!history.length) { setStatus('У SteamDB нет истории цен для этого региона.'); return; }
 
